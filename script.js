@@ -507,32 +507,112 @@
     if (!stage || !svg) return;
     var NS = "http://www.w3.org/2000/svg";
     var ST = [
-      { label: "Sources", cap: "ERP exports, PDFs, Excel", body: "Fixed-width AS400 reports, scanned exemption certificates, Excel workpapers and state rate files. Messy, inconsistent and never in the shape a report needs.", tools: ["AS400 reports", "Scanned PDFs", "Excel workpapers", "State rate files"],
+      { label: "Sources", cap: "ERP exports, PDFs, Excel",
+        summary: "Where the data starts, and why it is never clean. Everything lands exactly as it arrived, so history can always be rebuilt.",
+        steps: [
+          "The ERP's Sales Tax Report from Invoice History comes out of the AS400 as fixed-width text, one export per state and period, with page headers and footers mixed in.",
+          "Exemption certificates arrive as scanned PDFs filed by customer number, in every state's own format.",
+          "The GL trial balance and the quarterly state and local rate files come in as Excel and CSV.",
+          "Each file is landed untouched with its name and period, so a re-run never overwrites the original."
+        ],
+        catches: ["Late or missing monthly exports", "A re-run export dropped next to the original", "Rate files that changed mid-quarter"],
+        example: "The Spark project's landing zone holds six monthly exports plus a re-run March file, the same mess a real month-end produces.",
+        tools: ["AS400 reports", "Scanned PDFs", "Excel workpapers", "State rate files"],
         icon: "M-9 -11h12l6 6v16h-18z M3 -11v6h6 M-5 1h10 M-5 6h7" },
-      { label: "Ingest", cap: "Parse and extract", body: "Python parsers split fixed-width text into typed columns, and Document AI OCR pulls fields out of certificate scans. Every load keeps a row count so nothing disappears quietly.", tools: ["Python", "PySpark", "pandas", "Google Cloud Document AI", "Power Automate"],
+      { label: "Ingest", cap: "Parse and extract", summary: "Turn text and images into columns without losing a single line on the way.",
+        steps: [
+          "Strip report furniture: page headers, column rulers and end-of-report footers, so only detail lines remain.",
+          "Slice every detail line into fields by position (invoice, line, date, store, customer, tax authority, category and amounts) from the report's column layout.",
+          "Read the rate the ERP charged straight out of the tax authority field, where the export embeds it next to the jurisdiction name.",
+          "Run certificate scans through Document AI OCR and parse region, exemption reason, business type, ID number and effective and expiry dates.",
+          "Keep the source file and the raw text beside every parsed row, so any figure can be traced back to its line."
+        ],
+        catches: ["Truncated lines", "Letters in number fields, like an O for a 0", "Unreadable dates or scans"],
+        example: "Bronze in the Spark project parses 120,900 lines from 7 exports in about 9 seconds, all built-in Spark functions and no Python UDFs.",
+        tools: ["Python", "PySpark", "pandas", "Google Cloud Document AI", "Power Automate"],
         icon: "M-6 -8l-6 8 6 8 M6 -8l6 8-6 8 M2 -11l-4 22" },
-      { label: "Validate", cap: "Tie out to the GL", body: "Totals must tie to the general ledger before anything moves on. Rates are checked three ways, and records with a missing jurisdiction or an expired certificate go to the exception queue with a reason attached.", tools: ["SQL", "pandas", "Three-way rate check", "GL tie-outs"],
+      { label: "Validate", cap: "Tie out to the GL", summary: "Nothing moves on until it ties out. This is where an accountant's habits do the most work.",
+        steps: [
+          "Type every field safely. A value that can't be typed sends the line to the exception queue with a reason instead of failing the whole run.",
+          "Remove duplicate invoice lines, keeping the regular export over a re-run.",
+          "Join the rate table as of each invoice date, so a rate change on April 1 only applies from April onward.",
+          "Run the three-way rate check: the rate table, the rate the ERP charged and the rate implied by tax divided by taxable sales. Gaps over 0.01 points become findings with a dollar impact.",
+          "Tie report tax by state to the GL accrual account. Variances over $1 are flagged.",
+          "Reconcile row counts: lines in must equal clean rows plus quarantined lines plus duplicates removed, or the run stops."
+        ],
+        catches: ["A rate the ERP never updated", "Invoices with no local jurisdiction", "Journal entries missing from the report", "Expired or missing exemption certificates"],
+        example: "In the Spark run: 142 lines quarantined, 898 duplicates removed, 9 rate exceptions and one $1,250 GL variance, and the row counts reconcile exactly.",
+        tools: ["SQL", "PySpark", "pandas", "Three-way rate check", "GL tie-outs"],
         icon: "M-11 0a11 11 0 1 0 22 0a11 11 0 1 0 -22 0 M-5 0l3.5 3.5 7 -7" },
-      { label: "Store", cap: "Tables you can query", body: "Clean records land in relational tables with stable keys, so the same question gets the same answer next month.", tools: ["Parquet lake", "MySQL", "AWS RDS", "AWS S3"],
+      { label: "Store", cap: "Tables you can query", summary: "Clean, typed tables that give the same answer next month as they did this month.",
+        steps: [
+          "Write clean rows to columnar tables partitioned by period: Parquet in the Spark project, relational databases elsewhere.",
+          "Keep the quarantine table beside the clean data, so exceptions can be worked and the period re-run.",
+          "Use stable keys (invoice, line, jurisdiction and period) so a re-run replaces rows instead of doubling them.",
+          "Keep the raw exports alongside, so any number can be rebuilt from source."
+        ],
+        catches: ["Silent overwrites", "Duplicate loads", "History lost on a re-run"],
+        example: "Silver holds 119,860 typed rows partitioned by month. Gold holds four reporting tables built from them.",
+        tools: ["Parquet lake", "Snowflake", "MySQL", "AWS RDS", "AWS S3"],
         icon: "M-10 -7a10 4 0 1 0 20 0a10 4 0 1 0 -20 0 M-10 -7v14a10 4 0 0 0 20 0v-14 M-10 0a10 4 0 0 0 20 0" },
-      { label: "Serve", cap: "Reports and returns", body: "Dashboards, filed returns and import files for downstream systems, each traceable to the rows that produced it.", tools: ["Power BI", "Tableau", "Excel returns", "Avalara imports"],
+      { label: "Serve", cap: "Reports and returns", summary: "Answers people can file, review and trust, each one traceable to the rows behind it.",
+        steps: [
+          "Build the return-ready summary: gross, taxable sales and tax by state, jurisdiction and period.",
+          "Publish exception reports for review: rate disagreements with their dollar impact, unassigned sales with the local tax likely missed, and GL variances.",
+          "Feed dashboards for the team and import files for downstream systems such as the tax engine.",
+          "Answer follow-up questions in SQL against the same tables, instead of rebuilding a spreadsheet."
+        ],
+        catches: ["Numbers with no source", "Exceptions nobody sees until an audit"],
+        example: "The rate check put dollar amounts on two problems: $1,030.61 under-collected in Broken Arrow and $784.76 over-collected in Aurora.",
+        tools: ["Power BI", "Tableau", "Excel returns", "Avalara imports", "SQL"],
         icon: "M-11 10h22 M-8 10v-8 M-2 10v-14 M4 10v-5 M10 10v-11" }
     ];
     var sel = 2, geo = null, packets = [], pool = [], gPk = null, rows = 0, exc = 0, paused = false, visible = false, lastSpawn = 0, lastT = 0, raf = 0;
     var rowsEl = $("#ps-rows"), excEl = $("#ps-exc"), pauseBtn = $("#pipe-pause");
     var r = rng(7);
 
+    var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
     var renderDetail = function () {
       var s = ST[sel];
       detail.innerHTML = "";
-      var a = document.createElement("div");
-      var st = document.createElement("p"); st.className = "pd-step"; st.textContent = "Station " + (sel + 1) + " of 5";
-      var h = document.createElement("h3"); h.textContent = s.label;
-      a.appendChild(st); a.appendChild(h);
-      var b = document.createElement("p"); b.textContent = s.body;
-      var c = document.createElement("div"); c.className = "pd-tools";
-      s.tools.forEach(function (t) { var sp = document.createElement("span"); sp.className = "tag"; sp.textContent = t; c.appendChild(sp); });
-      [a, b, c].forEach(function (el) { if (!reduceMotion) el.classList.add("pd-anim"); detail.appendChild(el); });
+      var a = el("div", "pd-head");
+      a.appendChild(el("p", "pd-step", "Station " + (sel + 1) + " of " + ST.length));
+      a.appendChild(el("h3", null, s.label));
+      a.appendChild(el("p", "pd-sum", s.summary));
+      var tools = el("div", "pd-tools");
+      s.tools.forEach(function (t) { tools.appendChild(el("span", "tag", t)); });
+      a.appendChild(tools);
+      var nav = el("div", "pd-nav");
+      var prevB = el("button", "chip-btn", "Previous"); prevB.type = "button"; prevB.disabled = sel === 0;
+      var nextB = el("button", "chip-btn", "Next station"); nextB.type = "button"; nextB.disabled = sel === ST.length - 1;
+      prevB.addEventListener("click", function () { selectStation(sel - 1, true); });
+      nextB.addEventListener("click", function () { selectStation(sel + 1, true); });
+      nav.appendChild(prevB); nav.appendChild(nextB); a.appendChild(nav);
+
+      var b = el("div", "pd-steps");
+      b.appendChild(el("p", "pd-label", "What happens"));
+      var ol = el("ol");
+      s.steps.forEach(function (t) { ol.appendChild(el("li", null, t)); });
+      b.appendChild(ol);
+
+      var c = el("div", "pd-side");
+      c.appendChild(el("p", "pd-label", "What it catches"));
+      var ul = el("ul", "pd-catches");
+      s.catches.forEach(function (t) { ul.appendChild(el("li", null, t)); });
+      c.appendChild(ul);
+      var ex = el("div", "pd-example");
+      ex.appendChild(el("p", "pd-label", "In the Spark project"));
+      ex.appendChild(el("p", null, s.example));
+      c.appendChild(ex);
+
+      [a, b, c].forEach(function (n, i) { if (!reduceMotion) { n.classList.add("pd-anim"); n.style.animationDelay = (i * 40) + "ms"; } detail.appendChild(n); });
+    };
+    var selectStation = function (i, focusNav) {
+      if (i < 0 || i >= ST.length) return;
+      sel = i;
+      $$(".st", svg).forEach(function (o) { var on = +o.getAttribute("data-i") === i; o.classList.toggle("sel", on); o.setAttribute("aria-pressed", String(on)); });
+      renderDetail();
+      if (focusNav) { var btn = detail.querySelector(".pd-nav button:not([disabled])" + (i === ST.length - 1 ? "" : ":last-child")); if (btn) btn.focus({ preventScroll: true }); }
     };
 
     var build = function () {
@@ -580,13 +660,13 @@
       pool = [];
       packets.forEach(function (pk) { pk.el = null; });
       $$(".st", svg).forEach(function (g) {
-        var choose = function () {
-          sel = +g.getAttribute("data-i");
-          $$(".st", svg).forEach(function (o) { var on = o === g; o.classList.toggle("sel", on); o.setAttribute("aria-pressed", String(on)); });
-          renderDetail();
-        };
+        var choose = function () { selectStation(+g.getAttribute("data-i")); };
         g.addEventListener("click", choose);
-        g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(); } });
+        g.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(); }
+          else if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); var nx = svg.querySelector('.st[data-i="' + Math.min(ST.length - 1, +g.getAttribute("data-i") + 1) + '"]'); if (nx) nx.focus(); }
+          else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); var pv = svg.querySelector('.st[data-i="' + Math.max(0, +g.getAttribute("data-i") - 1) + '"]'); if (pv) pv.focus(); }
+        });
       });
       drawPackets();
     };
