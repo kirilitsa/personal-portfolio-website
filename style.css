@@ -117,6 +117,9 @@ p { margin: 0; }
 .medallion b { display: block; font-weight: 540; font-size: 15px; }
 .medallion span { display: block; font-size: 13px; line-height: 1.4; color: var(--ink-2); margin-top: 4px; }
 .m-bronze b { color: var(--orange); } .m-silver b { color: #C9D3DE; } .m-gold b { color: var(--gold); }
+.shot { width: 100%; border-radius: 8px; border: 1px solid var(--rule); margin: 18px 0; background: #fff; }
+.panel-media > .shot:first-child { margin-top: 0; }
+.sdlc li b { color: var(--orange); }
 .code { margin: 18px 0 0; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 8px; background: var(--bg); overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.6; color: var(--ink-2); }
 .code code { font-family: inherit; }
 .spotlight {

@@ -92,22 +92,108 @@
     <section class="section wrap" id="work" aria-labelledby="work-title">
       <div class="section-head">
         <h2 id="work-title">Selected work</h2>
-        <p class="section-lede">A Spark pipeline I built end to end, two production projects from my current role, then earlier projects. Filter by tool, or open any row for the problem, the approach and the result.</p>
+        <p class="section-lede">Three systems I built end to end, two production projects from my current role, then earlier work. Filter by tool, or open any row for the problem, the approach and the result.</p>
       </div>
 
       <div class="filters" role="group" aria-label="Filter projects by tool">
         <button type="button" class="filter is-on" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter" data-filter="ml" aria-pressed="false">Machine learning</button>
+        <button type="button" class="filter" data-filter="web" aria-pressed="false">Full stack</button>
         <button type="button" class="filter" data-filter="spark" aria-pressed="false">Spark</button>
         <button type="button" class="filter" data-filter="python" aria-pressed="false">Python</button>
         <button type="button" class="filter" data-filter="sql" aria-pressed="false">SQL</button>
         <button type="button" class="filter" data-filter="cloud" aria-pressed="false">Cloud</button>
-        <button type="button" class="filter" data-filter="ml" aria-pressed="false">Machine learning</button>
         <button type="button" class="filter" data-filter="bi" aria-pressed="false">BI</button>
       </div>
 
       <ol class="ledger" role="list">
+        <li class="entry" data-tags="ml python">
+          <button class="entry-toggle" aria-expanded="true" aria-controls="pm">
+            <span class="entry-year">2026</span>
+            <span class="entry-main">
+              <span class="entry-title">Sales forecasting and trend detection, in production</span>
+              <span class="entry-sum">Five backtested models from statsmodels, scikit-learn and TensorFlow, trend and break detection, a model registry and a served API, shipped through CI/CD.</span>
+            </span>
+            <span class="entry-stack">TensorFlow, scikit-learn, statsmodels, FastAPI, Docker, GitHub Actions</span>
+            <span class="entry-sign" aria-hidden="true"></span>
+          </button>
+          <div class="entry-panel open" id="pm">
+            <div class="panel-inner">
+              <div class="panel-text">
+                <h3>Problem</h3>
+                <p>Weekly sales across 24 stores in 6 states mix growth, a two-peak tire season, holidays, promotions and one-off shocks. Planning needs a forecast with honest uncertainty, and finance needs to know which trends are real.</p>
+                <h3>Approach</h3>
+                <p>For trends, statsmodels STL separates the season, growth rates come with HAC (Newey-West) confidence intervals, a sup-F structural break test scans every week for a shift, and a robust detector flags store-weeks that no driver explains. For forecasting, a seasonal naive baseline, Holt-Winters, a scikit-learn gradient boosting model with conformalized quantile intervals, a TensorFlow network and their ensemble are compared on four rolling 13-week backtests. The winner goes into a versioned registry that only promotes a model if it beats the current champion, and it is served by FastAPI from a Docker image. CI lints and tests on every push, and a version tag publishes the package, the trained model and the image.</p>
+                <h3>Result</h3>
+                <p>The ensemble cuts forecast error by 30% against last year's same week (6.8% vs 9.7% WAPE). Its 80% intervals contain 82% of outcomes; before calibration they held only 66%. The break test found Colorado's level shift within a week and separated a 12.6% jump from 5.0% underlying growth that a plain trend line would have reported as 9.3%. The anomaly detector caught all three planted errors with no false alarms.</p>
+                <p><a class="text-link" href="https://github.com/kirilitsa/sales-forecasting-mlops" target="_blank" rel="noopener">View the code on GitHub</a></p>
+              </div>
+              <div class="panel-media">
+                <div class="table-scroll">
+                  <table class="mini-table">
+                    <caption>Backtest, 4 rolling folds of 13 weeks</caption>
+                    <thead><tr><th scope="col">Model</th><th scope="col" class="num">WAPE</th><th scope="col" class="num">MASE</th><th scope="col" class="num">80% coverage</th></tr></thead>
+                    <tbody>
+                      <tr><td>Ensemble (champion)</td><td class="num">6.78%</td><td class="num">0.73</td><td class="num">82%</td></tr>
+                      <tr><td>Neural net (TensorFlow)</td><td class="num">6.99%</td><td class="num">0.75</td><td class="num"></td></tr>
+                      <tr><td>Gradient boosting (scikit-learn)</td><td class="num">7.11%</td><td class="num">0.77</td><td class="num">82%</td></tr>
+                      <tr><td>Holt-Winters (statsmodels)</td><td class="num">7.44%</td><td class="num">0.80</td><td class="num"></td></tr>
+                      <tr><td>Seasonal naive baseline</td><td class="num">9.74%</td><td class="num">1.05</td><td class="num"></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <img class="shot light" src="images/ml-trends.jpg" alt="Six small charts of weekly sales by state with fitted trend lines; Colorado shows a dashed line at the detected break in June 2024." loading="lazy" width="1400" height="700">
+                <ol class="medallion sdlc" aria-label="Release pipeline">
+                  <li><b>Commit</b><span>ruff, pre-commit</span></li>
+                  <li><b>CI</b><span>tests on 3.11 and 3.12, smoke train, image build</span></li>
+                  <li><b>Release</b><span>tag → package, model, report, GHCR image</span></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="entry" data-tags="web python sql ml">
+          <button class="entry-toggle" aria-expanded="false" aria-controls="ph">
+            <span class="entry-year">2026</span>
+            <span class="entry-main">
+              <span class="entry-title">Tax Ops Hub</span>
+              <span class="entry-sum">A full-stack internal tool: Python automation with API integrations, an internal API, a web app, and ML serving made 20× faster.</span>
+            </span>
+            <span class="entry-stack">FastAPI, SQLAlchemy, httpx, JavaScript, Docker, GitHub Actions</span>
+            <span class="entry-sign" aria-hidden="true"></span>
+          </button>
+          <div class="entry-panel" id="ph" inert>
+            <div class="panel-inner">
+              <div class="panel-text">
+                <h3>Problem</h3>
+                <p>A tax team's work is spread across rate provider sites, pipeline outputs, spreadsheets and email. Rate changes get missed, exceptions have no owner, and the forecasting model sits in a notebook nobody can use.</p>
+                <h3>Approach</h3>
+                <p>A scheduled Python job syncs jurisdiction rates from a provider API. Its HTTP client retries with backoff and jitter, honours Retry-After, rate-limits itself and uses ETags, and every rate change opens a review item and posts to the team's chat webhook. An importer turns the Spark pipeline's findings into the same queue without duplicates. A FastAPI internal API on SQLAlchemy enforces the review workflow, and a plain-JavaScript web app covers the overview, the review queue, rates and forecasts. Forecasts reuse the ML package through a service that loads the model once, forecasts every store in one batched pass, caches by model version and reloads automatically when a new champion is promoted.</p>
+                <h3>Result</h3>
+                <p>One screen shows 48 open items worth $11,375 with owners and history. Loading all 24 store forecasts dropped from 8.6 seconds to 0.43 seconds, and repeat requests return in 0.2 ms, with a test proving batched results match per-store ones exactly. 14 tests cover retries, rate limiting, pagination, the sync, the import, the workflow rules and the API.</p>
+                <p><a class="text-link" href="https://github.com/kirilitsa/tax-ops-hub" target="_blank" rel="noopener">View the code on GitHub</a></p>
+              </div>
+              <div class="panel-media">
+                <img class="shot light" src="images/hub-overview.jpg" alt="Tax Ops Hub overview: open items, dollars at stake, rates tracked, forecast model, open items by type and recent job runs." loading="lazy" width="1400" height="869">
+                <div class="table-scroll">
+                  <table class="mini-table">
+                    <caption>Serving 24 store forecasts, one request each</caption>
+                    <thead><tr><th scope="col">Approach</th><th scope="col" class="num">Total</th><th scope="col" class="num">Per request</th><th scope="col" class="num">Model loads</th></tr></thead>
+                    <tbody>
+                      <tr><td>Naive: load and forecast per request</td><td class="num">8.64 s</td><td class="num">342 ms</td><td class="num">24</td></tr>
+                      <tr><td>Batched, single pass</td><td class="num">0.43 s</td><td class="num">0.2 ms</td><td class="num">1</td></tr>
+                      <tr><td>Warm cache</td><td class="num">0.005 s</td><td class="num">0.18 ms</td><td class="num">0</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
         <li class="entry" data-tags="spark python sql">
-          <button class="entry-toggle" aria-expanded="true" aria-controls="p0">
+          <button class="entry-toggle" aria-expanded="false" aria-controls="p0">
             <span class="entry-year">2026</span>
             <span class="entry-main">
               <span class="entry-title">Sales tax lakehouse on Spark</span>
@@ -116,7 +202,7 @@
             <span class="entry-stack">PySpark 4, Spark SQL, Parquet, pytest</span>
             <span class="entry-sign" aria-hidden="true"></span>
           </button>
-          <div class="entry-panel open" id="p0">
+          <div class="entry-panel" id="p0" inert>
             <div class="panel-inner">
               <div class="panel-text">
                 <h3>Problem</h3>
@@ -394,7 +480,7 @@ lines.join(F.broadcast(rates), cond, "left")</code></pre>
       </div>
       <ol class="timeline" role="list">
         <li>
-          <p class="t-date">2024 – now</p>
+          <p class="t-date">2023 – now</p>
           <div class="t-body">
             <h3>Data &amp; Tax Analyst</h3>
             <p class="t-org"><a href="https://www.pompstire.com/" target="_blank" rel="noopener">Pomp's Tire Service</a>, Green Bay, WI. Joined as a Data Analyst.</p>
@@ -404,13 +490,6 @@ lines.join(F.broadcast(rates), cond, "left")</code></pre>
               <li>Run the quarterly rate-change review across 26 states and the monthly accrued sales tax reconciliation across every state account.</li>
               <li>Analyze invoice-level sales data to size tax exposure for nexus reviews and audits.</li>
             </ul>
-          </div>
-        </li>
-        <li>
-          <p class="t-date">2024</p>
-          <div class="t-body">
-            <h3>Data Analyst</h3>
-            <p class="t-org"><a href="https://www.jll.com/" target="_blank" rel="noopener">JLL</a>, commercial real estate services</p>
           </div>
         </li>
         <li>
@@ -454,11 +533,13 @@ lines.join(F.broadcast(rates), cond, "left")</code></pre>
           </thead>
           <tbody>
             <tr><th scope="row">Languages</th><td>Python, SQL, R, SAS, VBA, JavaScript, Java</td></tr>
-            <tr><th scope="row">Analysis and ML</th><td>pandas, NumPy, PyTorch, Ultralytics YOLO, OpenCV</td></tr>
+            <tr><th scope="row">Analysis and ML</th><td>pandas, NumPy, scikit-learn, statsmodels, TensorFlow/Keras, PyTorch, Ultralytics YOLO, OpenCV</td></tr>
             <tr><th scope="row">Data platforms</th><td>Snowflake, Databricks, Apache Spark (PySpark), MySQL, AS400 ERP data</td></tr>
             <tr><th scope="row">Transformation</th><td>SQL, dbt, pandas, Excel</td></tr>
             <tr><th scope="row">Cloud</th><td>AWS (EC2, RDS, S3, Lambda), Microsoft Azure, Google Cloud (Document AI)</td></tr>
             <tr><th scope="row">Orchestration and automation</th><td>Airflow, Power Automate, UiPath, Blue Prism</td></tr>
+            <tr><th scope="row">Apps and APIs</th><td>FastAPI, SQLAlchemy, REST API integrations (httpx), JavaScript, HTML, CSS</td></tr>
+            <tr><th scope="row">Delivery</th><td>GitHub Actions CI/CD, Docker, pytest, ruff, semantic versioning</td></tr>
             <tr><th scope="row">BI and visualization</th><td>Power BI, Tableau, Excel</td></tr>
             <tr><th scope="row">Business systems</th><td>SAP, Avalara, QuickBooks, Thomson Reuters</td></tr>
           </tbody>
@@ -471,7 +552,7 @@ lines.join(F.broadcast(rates), cond, "left")</code></pre>
       <div class="about-text">
         <h2 id="about-title">About</h2>
         <p>I started in accounting, where every number has to tie out and every variance needs a reason. That habit turned out to be most of data science: knowing where data comes from, where it breaks, and how to prove an answer is right.</p>
-        <p>Today I'm a data and tax analyst at Pomp's Tire Service, a commercial tire and service company operating in 26 states, and before that I worked as a data analyst at JLL. Most of my work is data work: parsing legacy ERP exports, reconciling them against the ledger, building OCR pipelines and automating the rest in Python. I'm moving into data science full time, with a focus on analytics engineering, SQL-heavy modeling and machine learning on business data.</p>
+        <p>Today I'm a data and tax analyst at Pomp's Tire Service, a commercial tire and service company operating in 26 states. Most of my work is data work: parsing legacy ERP exports, reconciling them against the ledger, building OCR pipelines and automating the rest in Python. I'm moving into data science full time, with a focus on analytics engineering, SQL-heavy modeling and machine learning on business data.</p>
         <p>I hold B.S. degrees in Accounting (data analytics concentration) and Information Systems from <a href="https://www.mtu.edu/" target="_blank" rel="noopener">Michigan Technological University</a>, where I captained the <a href="https://www.michigantechhuskies.com/sports/mten/2023-24/bios/prosjanykov_nikolai_qtfp" target="_blank" rel="noopener">varsity men's tennis team</a>. I speak English, Russian and Spanish natively and Portuguese conversationally.</p>
       </div>
       <div class="about-photo">
