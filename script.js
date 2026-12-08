@@ -853,7 +853,13 @@
      6. Small things
      ===================================================== */
   var header = $(".site-header");
-  var onScroll = function () { if (header) header.classList.toggle("scrolled", window.scrollY > 8); };
+  var heroName = $("#hero-name");
+  var onScroll = function () {
+    if (!header) return;
+    header.classList.toggle("scrolled", window.scrollY > 8);
+    var past = heroName ? heroName.getBoundingClientRect().bottom < 64 : window.scrollY > 300;
+    header.classList.toggle("past-hero", past);
+  };
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   if ("IntersectionObserver" in window) {
