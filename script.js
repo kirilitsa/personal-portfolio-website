@@ -509,11 +509,11 @@
     var ST = [
       { label: "Sources", cap: "ERP exports, PDFs, Excel", body: "Fixed-width AS400 reports, scanned exemption certificates, Excel workpapers and state rate files. Messy, inconsistent and never in the shape a report needs.", tools: ["AS400 reports", "Scanned PDFs", "Excel workpapers", "State rate files"],
         icon: "M-9 -11h12l6 6v16h-18z M3 -11v6h6 M-5 1h10 M-5 6h7" },
-      { label: "Ingest", cap: "Parse and extract", body: "Python parsers split fixed-width text into typed columns, and Document AI OCR pulls fields out of certificate scans. Every load keeps a row count so nothing disappears quietly.", tools: ["Python", "pandas", "Google Cloud Document AI", "Power Automate"],
+      { label: "Ingest", cap: "Parse and extract", body: "Python parsers split fixed-width text into typed columns, and Document AI OCR pulls fields out of certificate scans. Every load keeps a row count so nothing disappears quietly.", tools: ["Python", "PySpark", "pandas", "Google Cloud Document AI", "Power Automate"],
         icon: "M-6 -8l-6 8 6 8 M6 -8l6 8-6 8 M2 -11l-4 22" },
       { label: "Validate", cap: "Tie out to the GL", body: "Totals must tie to the general ledger before anything moves on. Rates are checked three ways, and records with a missing jurisdiction or an expired certificate go to the exception queue with a reason attached.", tools: ["SQL", "pandas", "Three-way rate check", "GL tie-outs"],
         icon: "M-11 0a11 11 0 1 0 22 0a11 11 0 1 0 -22 0 M-5 0l3.5 3.5 7 -7" },
-      { label: "Store", cap: "Tables you can query", body: "Clean records land in relational tables with stable keys, so the same question gets the same answer next month.", tools: ["MySQL", "AWS RDS", "AWS S3", "Excel models"],
+      { label: "Store", cap: "Tables you can query", body: "Clean records land in relational tables with stable keys, so the same question gets the same answer next month.", tools: ["Parquet lake", "MySQL", "AWS RDS", "AWS S3"],
         icon: "M-10 -7a10 4 0 1 0 20 0a10 4 0 1 0 -20 0 M-10 -7v14a10 4 0 0 0 20 0v-14 M-10 0a10 4 0 0 0 20 0" },
       { label: "Serve", cap: "Reports and returns", body: "Dashboards, filed returns and import files for downstream systems, each traceable to the rows that produced it.", tools: ["Power BI", "Tableau", "Excel returns", "Avalara imports"],
         icon: "M-11 10h22 M-8 10v-8 M-2 10v-14 M4 10v-5 M10 10v-11" }

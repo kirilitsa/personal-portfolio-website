@@ -34,6 +34,7 @@
     </div>
   </div>
 
+  <div class="bg" aria-hidden="true"></div>
   <div class="spotlight" id="spotlight" aria-hidden="true"></div>
   <div class="margin-line" aria-hidden="true"></div>
 
@@ -91,11 +92,12 @@
     <section class="section wrap" id="work" aria-labelledby="work-title">
       <div class="section-head">
         <h2 id="work-title">Selected work</h2>
-        <p class="section-lede">Two production projects from my current role, then personal projects. Filter by tool, or open any row for the problem, the approach and the result.</p>
+        <p class="section-lede">A Spark pipeline I built end to end, two production projects from my current role, then earlier projects. Filter by tool, or open any row for the problem, the approach and the result.</p>
       </div>
 
       <div class="filters" role="group" aria-label="Filter projects by tool">
         <button type="button" class="filter is-on" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter" data-filter="spark" aria-pressed="false">Spark</button>
         <button type="button" class="filter" data-filter="python" aria-pressed="false">Python</button>
         <button type="button" class="filter" data-filter="sql" aria-pressed="false">SQL</button>
         <button type="button" class="filter" data-filter="cloud" aria-pressed="false">Cloud</button>
@@ -104,8 +106,56 @@
       </div>
 
       <ol class="ledger" role="list">
+        <li class="entry" data-tags="spark python sql">
+          <button class="entry-toggle" aria-expanded="true" aria-controls="p0">
+            <span class="entry-year">2026</span>
+            <span class="entry-main">
+              <span class="entry-title">Sales tax lakehouse on Spark</span>
+              <span class="entry-sum">A PySpark medallion pipeline that turns raw fixed-width ERP exports into filing-ready tables and catches month-end problems on its own.</span>
+            </span>
+            <span class="entry-stack">PySpark 4, Spark SQL, Parquet, pytest</span>
+            <span class="entry-sign" aria-hidden="true"></span>
+          </button>
+          <div class="entry-panel open" id="p0">
+            <div class="panel-inner">
+              <div class="panel-text">
+                <h3>Problem</h3>
+                <p>Sales tax data arrives as fixed-width text reports with page headers, re-run exports and the odd broken line. The rate table changes every quarter, and the totals still have to tie to the general ledger. Spreadsheets handle a month. They don't scale to every state, every month, with an audit trail.</p>
+                <h3>Approach</h3>
+                <p>Bronze parses each export with Spark's built-in string functions and keeps the source file and raw line. Silver types every field without failing the job, quarantines bad lines with a reason, de-duplicates re-runs with a window function, and joins a broadcast rate table as of each invoice date. Gold builds the tax summary, a three-way rate check, unassigned sales and a GL tie-out. The run fails if row counts stop reconciling between layers.</p>
+                <h3>Result</h3>
+                <p>On six months of synthetic exports (120,900 lines), one run of about 25 seconds catches every planted problem. Broken Arrow kept charging an old rate after an April increase, Aurora's rate was mistyped, $280,942 of sales had no local jurisdiction, and one $1,250 journal entry broke the Missouri tie-out. Six pytest tests cover the parsing, quarantine, rate check and tie-out rules.</p>
+                <p><a class="text-link" href="https://github.com/kirilitsa/personal-portfolio-website/tree/main/projects/sales-tax-lakehouse" target="_blank" rel="noopener">View the code on GitHub</a></p>
+              </div>
+              <div class="panel-media">
+                <ol class="medallion" aria-label="Pipeline layers">
+                  <li class="m-bronze"><b>Bronze</b><span>120,900 lines parsed from 7 exports</span></li>
+                  <li class="m-silver"><b>Silver</b><span>119,860 clean rows, 142 quarantined, 898 duplicates removed</span></li>
+                  <li class="m-gold"><b>Gold</b><span>4 tables: summary, rate check, unassigned, GL tie-out</span></li>
+                </ol>
+                <div class="table-scroll">
+                  <table class="mini-table">
+                    <caption>What the run caught</caption>
+                    <thead><tr><th scope="col">Check</th><th scope="col">Finding</th><th scope="col" class="num">Impact</th></tr></thead>
+                    <tbody>
+                      <tr><td>Rate check</td><td>Broken Arrow, OK: old 8.92% rate kept after April increase to 9.17%</td><td class="num flag">−$1,030.61</td></tr>
+                      <tr><td>Rate check</td><td>Aurora, CO: rate keyed 0.10 points high</td><td class="num flag">+$784.76</td></tr>
+                      <tr><td>Unassigned</td><td>State-only invoices, local tax likely missed</td><td class="num flag">≈$8,310</td></tr>
+                      <tr><td>GL tie-out</td><td>Missouri, May: manual entry not in the report</td><td class="num flag">$1,250.00</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <pre class="code" aria-label="As-of rate join in PySpark"><code>cond = ((F.col("jurisdiction_name") == F.col("_r_name"))
+        &amp; (F.col("invoice_date") &gt;= F.col("_from"))
+        &amp; (F.col("invoice_date") &lt;= F.col("_to")))
+lines.join(F.broadcast(rates), cond, "left")</code></pre>
+              </div>
+            </div>
+          </div>
+        </li>
+
         <li class="entry" data-tags="python cloud">
-          <button class="entry-toggle" aria-expanded="true" aria-controls="p1">
+          <button class="entry-toggle" aria-expanded="false" aria-controls="p1">
             <span class="entry-year">2026</span>
             <span class="entry-main">
               <span class="entry-title">Exemption certificate extraction</span>
@@ -114,7 +164,7 @@
             <span class="entry-stack">Google Cloud Document AI, Python, pandas</span>
             <span class="entry-sign" aria-hidden="true"></span>
           </button>
-          <div class="entry-panel open" id="p1">
+          <div class="entry-panel" id="p1" inert>
             <div class="panel-inner">
               <div class="panel-text">
                 <h3>Problem</h3>

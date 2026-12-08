@@ -1,0 +1,174 @@
+{
+  "spark_version": "4.0.1",
+  "layers": {
+    "bronze_rows": 120900,
+    "quarantined_rows": 142,
+    "duplicates_removed": 898,
+    "silver_rows": 119860,
+    "reconciles": true
+  },
+  "quarantine_by_reason": {
+    "short line": 60,
+    "unreadable amount": 42,
+    "unreadable invoice date": 40
+  },
+  "periods": [
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06"
+  ],
+  "jurisdictions": 20,
+  "taxable_sales": 18972736.91,
+  "tax": 1492091.15,
+  "rate_exceptions": [
+    {
+      "period": "2026-01",
+      "state": "CO",
+      "jurisdiction_code": "CO-AUR",
+      "jurisdiction_name": "AURORA",
+      "table_rate": 0.0845,
+      "erp_rate": 0.0855,
+      "taxable_sales": 124882.29,
+      "tax": 10677.4,
+      "implied_rate": 0.0855,
+      "gap_pct_points": 0.1,
+      "tax_impact": 124.88,
+      "finding": "ERP rate above table: over-collected"
+    },
+    {
+      "period": "2026-02",
+      "state": "CO",
+      "jurisdiction_code": "CO-AUR",
+      "jurisdiction_name": "AURORA",
+      "table_rate": 0.0845,
+      "erp_rate": 0.0855,
+      "taxable_sales": 118160.26,
+      "tax": 10102.8,
+      "implied_rate": 0.085501,
+      "gap_pct_points": 0.1001,
+      "tax_impact": 118.28,
+      "finding": "ERP rate above table: over-collected"
+    },
+    {
+      "period": "2026-03",
+      "state": "CO",
+      "jurisdiction_code": "CO-AUR",
+      "jurisdiction_name": "AURORA",
+      "table_rate": 0.0845,
+      "erp_rate": 0.0855,
+      "taxable_sales": 144808.56,
+      "tax": 12381.08,
+      "implied_rate": 0.0855,
+      "gap_pct_points": 0.1,
+      "tax_impact": 144.81,
+      "finding": "ERP rate above table: over-collected"
+    },
+    {
+      "period": "2026-04",
+      "state": "CO",
+      "jurisdiction_code": "CO-AUR",
+      "jurisdiction_name": "AURORA",
+      "table_rate": 0.0845,
+      "erp_rate": 0.0855,
+      "taxable_sales": 123711.31,
+      "tax": 10577.4,
+      "implied_rate": 0.085501,
+      "gap_pct_points": 0.1001,
+      "tax_impact": 123.84,
+      "finding": "ERP rate above table: over-collected"
+    },
+    {
+      "period": "2026-04",
+      "state": "OK",
+      "jurisdiction_code": "OK-BA",
+      "jurisdiction_name": "BROKEN ARROW",
+      "table_rate": 0.0917,
+      "erp_rate": 0.0892,
+      "taxable_sales": 139136.39,
+      "tax": 12411.11,
+      "implied_rate": 0.089201,
+      "gap_pct_points": -0.2499,
+      "tax_impact": -347.7,
+      "finding": "ERP rate below table: under-collected"
+    },
+    {
+      "period": "2026-05",
+      "state": "CO",
+      "jurisdiction_code": "CO-AUR",
+      "jurisdiction_name": "AURORA",
+      "table_rate": 0.0845,
+      "erp_rate": 0.0855,
+      "taxable_sales": 145074.36,
+      "tax": 12403.84,
+      "implied_rate": 0.0855,
+      "gap_pct_points": 0.1,
+      "tax_impact": 145.07,
+      "finding": "ERP rate above table: over-collected"
+    },
+    {
+      "period": "2026-05",
+      "state": "OK",
+      "jurisdiction_code": "OK-BA",
+      "jurisdiction_name": "BROKEN ARROW",
+      "table_rate": 0.0917,
+      "erp_rate": 0.0892,
+      "taxable_sales": 140129.23,
+      "tax": 12499.55,
+      "implied_rate": 0.0892,
+      "gap_pct_points": -0.25,
+      "tax_impact": -350.32,
+      "finding": "ERP rate below table: under-collected"
+    },
+    {
+      "period": "2026-06",
+      "state": "CO",
+      "jurisdiction_code": "CO-AUR",
+      "jurisdiction_name": "AURORA",
+      "table_rate": 0.0845,
+      "erp_rate": 0.0855,
+      "taxable_sales": 127877.72,
+      "tax": 10933.54,
+      "implied_rate": 0.0855,
+      "gap_pct_points": 0.1,
+      "tax_impact": 127.88,
+      "finding": "ERP rate above table: over-collected"
+    },
+    {
+      "period": "2026-06",
+      "state": "OK",
+      "jurisdiction_code": "OK-BA",
+      "jurisdiction_name": "BROKEN ARROW",
+      "table_rate": 0.0917,
+      "erp_rate": 0.0892,
+      "taxable_sales": 133088.83,
+      "tax": 11871.65,
+      "implied_rate": 0.089201,
+      "gap_pct_points": -0.2499,
+      "tax_impact": -332.59,
+      "finding": "ERP rate below table: under-collected"
+    }
+  ],
+  "unassigned_taxable_sales": 280942.13,
+  "unassigned_est_local_tax": 8309.77,
+  "gl_months_checked": 36,
+  "gl_variances": [
+    {
+      "period": "2026-05",
+      "state": "MO",
+      "report_tax": 41856.31,
+      "gl_account": "23424",
+      "gl_balance": 43106.31,
+      "variance": 1250.0,
+      "status": "variance"
+    }
+  ],
+  "timings": {
+    "bronze_s": 9.0,
+    "silver_s": 9.8,
+    "gold_s": 5.5,
+    "total_s": 24.3
+  }
+}

@@ -1,0 +1,8 @@
+PAGE     1   SALES TAX REPORT FROM INVOICE HISTORY   PERIOD 2026-04
+INVOICE LN DATE    STR CUSTOMER TAX AUTHORITY               CATEGORY        GROSS     TAXABLE       TAX
+------------------------------------------------------------------------------------------------------
+ 1033208  120260406302   53868NORMAN*               .08625PARTS           265.49      265.49     22.90
+ 1033208  220260406302   53868NORMAN*               .08625LABOR           105.63        0.00      0.00
+ 1033208  320260406302   53868NORMAN*               .08625TIRES           414.44      414.44     35.75
+ 1033209  120260427402   86531FORT SMITH*           .09500PARTS            89.49       89.49      8.50
+ 1033210  120260425401   60200NORTH LITTLE ROCK*    .09750LABOR           529.18        0.00      0.00

@@ -1,0 +1,10 @@
+period,state,jurisdiction_code,jurisdiction_name,table_rate,erp_rate,taxable_sales,tax,implied_rate,gap_pct_points,tax_impact,finding
+2026-01,CO,CO-AUR,AURORA,0.0845,0.0855,124882.29,10677.4,0.0855,0.1,124.88,ERP rate above table: over-collected
+2026-02,CO,CO-AUR,AURORA,0.0845,0.0855,118160.26,10102.8,0.085501,0.1001,118.28,ERP rate above table: over-collected
+2026-03,CO,CO-AUR,AURORA,0.0845,0.0855,144808.56,12381.08,0.0855,0.1,144.81,ERP rate above table: over-collected
+2026-04,CO,CO-AUR,AURORA,0.0845,0.0855,123711.31,10577.4,0.085501,0.1001,123.84,ERP rate above table: over-collected
+2026-04,OK,OK-BA,BROKEN ARROW,0.0917,0.0892,139136.39,12411.11,0.089201,-0.2499,-347.7,ERP rate below table: under-collected
+2026-05,CO,CO-AUR,AURORA,0.0845,0.0855,145074.36,12403.84,0.0855,0.1,145.07,ERP rate above table: over-collected
+2026-05,OK,OK-BA,BROKEN ARROW,0.0917,0.0892,140129.23,12499.55,0.0892,-0.25,-350.32,ERP rate below table: under-collected
+2026-06,CO,CO-AUR,AURORA,0.0845,0.0855,127877.72,10933.54,0.0855,0.1,127.88,ERP rate above table: over-collected
+2026-06,OK,OK-BA,BROKEN ARROW,0.0917,0.0892,133088.83,11871.65,0.089201,-0.2499,-332.59,ERP rate below table: under-collected
