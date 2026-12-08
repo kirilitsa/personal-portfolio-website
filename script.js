@@ -280,7 +280,7 @@
       if (Math.abs(x - tx) + Math.abs(y - ty) > 0.5) requestAnimationFrame(loop); else running = false;
     };
     document.addEventListener("pointermove", function (e) {
-      if (e.pointerType && e.pointerType !== "mouse") return;
+      if ((e.pointerType && e.pointerType !== "mouse") || (e.clientX === 0 && e.clientY === 0)) return;
       tx = e.clientX; ty = e.clientY;
       if (first) { first = false; x = tx; y = ty; el.style.transform = "translate3d(" + x + "px," + y + "px,0)"; }
       el.classList.add("on");

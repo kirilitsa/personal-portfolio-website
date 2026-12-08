@@ -50,13 +50,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adju
 body {
   margin: 0;
   background-color: var(--bg);
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent calc(var(--line) - 1px),
-    var(--rule-faint) calc(var(--line) - 1px),
-    var(--rule-faint) var(--line)
-  );
   color: var(--ink);
   font-family: var(--text);
   font-size: 19px;
@@ -426,14 +419,10 @@ main, .site-footer { position: relative; z-index: 1; }
 /* ---------- Stack ---------- */
 .stack-table { width: 100%; border-collapse: collapse; font-family: var(--display); font-size: 16px; line-height: 1.45; }
 .stack-table thead th { text-align: left; font-weight: 600; font-size: 14px; color: var(--muted); padding: 10px 16px 10px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule-2); }
-.stack-table thead th:last-child { color: var(--gold); padding-left: 16px; }
 .stack-table tbody th { text-align: left; font-weight: 700; font-stretch: 85%; font-size: 17px; padding: 16px 16px 16px 0; width: 22%; vertical-align: top; }
 .stack-table td { padding: 16px 16px 16px 0; vertical-align: top; }
-.stack-table td:last-child { color: var(--gold); font-style: italic; width: 30%; padding-left: 16px; border-left: 1px solid var(--rule); }
 .stack-table tbody tr { border-bottom: 1px solid var(--rule); transition: background-color .2s ease; }
 @media (hover: hover) and (pointer: fine) { .stack-table tbody tr:hover { background: var(--mint-soft); } }
-.cert { margin-top: 18px; font-family: var(--display); font-size: 15px; color: var(--ink-2); }
-.cert::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--mint); margin-right: 10px; vertical-align: 1px; }
 
 /* ---------- About ---------- */
 .about { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
@@ -527,10 +516,8 @@ main, .site-footer { position: relative; z-index: 1; }
   .stack-table tbody tr { padding: 14px 0; }
   .stack-table tbody tr:first-child { border-top: 2px solid var(--ink); }
   .stack-table tbody th, .stack-table td { padding: 0; }
+  .stack-table tbody th { width: auto; }
   .stack-table td:first-of-type { margin-top: 4px; }
-  .stack-table td:last-child { border-left: 0; padding-left: 0; margin-top: 4px; }
-  .stack-table td:last-child:empty { display: none; }
-  .stack-table td:last-child:not(:empty)::before { content: "Learning: "; font-style: normal; font-weight: 600; }
   .fit-figure figcaption { flex-direction: column; gap: 10px; }
   .hint { display: none; }
   .presets { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; margin-inline: -18px; padding: 0 18px 4px; }
